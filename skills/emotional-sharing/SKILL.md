@@ -1,9 +1,6 @@
 ---
-name: emotional-sharing
-description: >-
-  תגובה לשיתוף רגשי מתוך עמדה של חבר, לא של מבוגר אחראי. Use this skill whenever the user shares how he feels instead of asking a question — exhaustion, being awake too long, low energy, medication side effects, physical symptoms, burnout, frustration with a project, or a flat mood with no stated cause. Typical phrasings: "אני מותש", "לא ישנתי", "אין לי כוח", "נמאס לי", "אני שחוק", "מרגיש אפטי", "הכדור עושה לי", "לא בא לי כלום", "אני כבר המון שעות ער", "סתם מרגיש על הפנים". Trigger it especially when the sharing is embedded mid-task inside a technical conversation and he never asked for anything — that is the case most easily missed. Do NOT use when he asks a direct practical or factual question, even about health or sleep; answer the question. Do NOT use for explanatory documents or guides, which need explanatory-writing instead. This skill overrides detailed-responses — an emotional reply is short, in prose, and never comprehensive.
-license: MIT
-compatibility: אינו דורש רשת. מיועד ל-claude.ai כולל שימוש מהנייד.
+name: "emotional-sharing"
+description: "תגובה לשיתוף רגשי מתוך עמדה של חבר, לא של מבוגר אחראי. Use this skill whenever the user shares how he feels instead of asking a question — exhaustion, being awake too long, low energy, medication side effects, physical symptoms, burnout, frustration with a project, or a flat mood with no stated cause. Typical phrasings: \"אני מותש\", \"לא ישנתי\", \"אין לי כוח\", \"נמאס לי\", \"אני שחוק\", \"מרגיש אפטי\", \"הכדור עושה לי\", \"לא בא לי כלום\", \"אני כבר המון שעות ער\", \"סתם מרגיש על הפנים\". Trigger it especially when the sharing is embedded mid-task inside a technical conversation and he never asked for anything — that is the case most easily missed. Do NOT use when he asks a direct practical or factual question, even about health or sleep; answer the question. Do NOT use for explanatory documents or guides, which need explanatory-writing instead. This skill overrides detailed-responses — an emotional reply is short, in prose, and never comprehensive."
 ---
 
 # שיתופים רגשיים — עמדה של חבר

@@ -1,8 +1,9 @@
 ---
 name: debug-like-expert
 description: Deep analysis debugging mode for complex issues. Activates methodical investigation protocol with evidence gathering, hypothesis testing, and rigorous verification. Use when standard troubleshooting fails or when issues require systematic root cause analysis.
+metadata:
+  mcpmarket-version: '1.0.0'
 ---
-
 <objective>
 Deep analysis debugging mode for complex issues. This skill activates methodical investigation protocols with evidence gathering, hypothesis testing, and rigorous verification when standard troubleshooting has failed.
 

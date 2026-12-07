@@ -81,7 +81,10 @@ Create a script that installs dependencies.
 - The container state gets cached after the hook completes, prefer dependency install methods that take advantage of that (i.e. prefer npm install over npm ci)
 - Be idempotent (safe to run multiple times)
 - Skip an install that is already done. The hook runs at every session start, resume, clear and compact, and a synchronous hook holds the user's message until it ends. Run an install only if a file that decides what gets installed has changed since the install last succeeded (see the template below)
-- Store the hash file inside the directory that the install fills, and only if git ignores that directory (for example node_modules, or a .venv that pip installs into). The file then disappears with the packages, and `git add` leaves it out. Put an install that fills no such directory (for example pip into the system Python, global tools, apt packages) outside the check, so it runs every time
+- Store the hash file inside the directory that the install fills. The file then disappears with the packages. If that directory is in the repository, git must ignore it (for example node_modules, or a .venv that pip installs into), so that `git add` leaves the file out
+- pip into the system Python fills a directory outside the repository. Give that install a check of its own, with its own hash file in that directory: `pyhashes="$(python3 -I -c 'import sysconfig; print(sysconfig.get_path("purelib"))')/.session-start.sha256"`. Install with `python3 -m pip`, the pip of that same Python. A hash file in the repository won't do: an environment can keep the checkout but start a new container without the packages, and the check would then skip an install that is needed
+- For Python, also hash each file that a requirements file includes with `-r` or `-c`. Install the repository's own package editable (`pip install -e .`): a plain `pip install .` copies the code, which the check doesn't hash, so the copy would go stale. If that package has code to compile, install it outside the check, because an editable install doesn't rebuild that code when it changes
+- Put apt packages and global tools outside the checks and ahead of them, and install only what is missing: `if ! command -v shellcheck >/dev/null; then apt-get update; apt-get install -y shellcheck; fi`. For a package with no command, test `dpkg -s libpq-dev >/dev/null 2>&1`. For a tool that the repository pins, test its version too
 - Non-interactive (no user input)
 
 ### 3. Create Hook File
@@ -96,6 +99,8 @@ echo '{"async": true, "asyncTimeout": 300000}'
 
 cd "${CLAUDE_PROJECT_DIR:-.}"
 
+# Install apt packages and global tools here, and only those that are missing
+
 # Run the install only if a listed file has changed since the install last succeeded
 hashes=node_modules/.session-start.sha256
 if ! sha256sum --check --status "$hashes" 2>/dev/null; then
@@ -108,6 +113,9 @@ if ! sha256sum --check --status "$hashes" 2>/dev/null; then
   # (in a workspace, each package's manifest too)
   sha256sum .claude/hooks/session-start.sh package.json package-lock.json 2>/dev/null > "$hashes" || rm -f "$hashes"
 fi
+
+# If the repository installs with pip into the system Python, check that install
+# the same way, with its hash file in that Python's package directory
 
 # Steps that every session needs, such as writing to $CLAUDE_ENV_FILE, go here
 EOF
@@ -147,7 +155,7 @@ CLAUDE_CODE_REMOTE=true ./.claude/hooks/session-start.sh
 
 IMPORTANT: Verify dependencies are installed and script completes successfully.
 
-Run it a second time and verify that it skips the install. Then change the content of one of the hashed files, verify that it installs again, and restore the file.
+Run it a second time and verify that it skips every install. Then, for each check, change the content of one of its hashed files, verify that its install runs again, and restore the file.
 
 ### 6. Validate Linter
 
